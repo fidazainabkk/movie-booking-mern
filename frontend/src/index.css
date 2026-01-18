@@ -1,0 +1,186 @@
+/* Custom properties for easy color management */
+:root {
+  --bg-dark: #0f172a;
+  --card-bg: rgba(30, 41, 59, 0.7);
+  --accent-cyan: #38bdf8;
+  --status-available: #334155;
+  --status-held: #f59e0b;
+  --status-booked: #ef4444;
+  --text-main: #f8fafc;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glassmorphism Container */
+.container {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 800px;
+}
+
+h2 {
+  text-align: center;
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+/* 3D Curved Glowing Screen */
+.screen-wrapper {
+  perspective: 500px;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.screen {
+  height: 8px;
+  width: 100%;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.6);
+  transform: rotateX(-45deg);
+}
+
+.screen-label {
+  color: var(--accent-cyan);
+  font-size: 0.65rem;
+  letter-spacing: 8px;
+  margin-top: 1rem;
+  opacity: 0.7;
+}
+
+/* Stats Dashboard Styling */
+.stats-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.5);
+  padding: 1rem;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  letter-spacing: 1px;
+}
+
+/* Premium Seat Button Styling */
+.seat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.seat-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 8px 8px 16px 16px; /* Chair-like shape */
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: var(--status-available);
+  color: #94a3b8;
+  border-bottom: 4px solid #1e293b;
+}
+
+.seat-btn:hover:not(:disabled) {
+  transform: translateY(-4px);
+  filter: brightness(1.2);
+}
+
+.seat-btn.selected {
+  background: var(--accent-cyan);
+  color: white;
+  border-bottom-color: #0284c7;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.seat-btn.locked {
+  background: var(--status-held);
+  border-bottom-color: #b45309;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat-btn.booked {
+  background: #1e293b;
+  color: #475569;
+  border-bottom-color: #0f172a;
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+/* Action Buttons */
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 2rem;
+}
+
+.primary-btn {
+  background: var(--accent-cyan);
+  color: var(--bg-dark);
+  border: none;
+  padding: 0.8rem 2.5rem;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: #7dd3fc;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: white;
+  border: 2px solid var(--accent-cyan);
+  padding: 0.8rem 2.5rem;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.1);
+}
