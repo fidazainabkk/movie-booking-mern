@@ -184,3 +184,170 @@ h2 {
 .secondary-btn:hover:not(:disabled) {
   background: rgba(56, 189, 248, 0.1);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* style of login,register  */
+
+/* General Layout */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #0f172a; /* Deep dark blue background */
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  padding: 2rem;
+  background: #1e293b;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* Auth (Login & Register) Styles */
+.login-wrapper {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #1e293b;
+  border-radius: 16px;
+  border: 1px solid #334155;
+}
+
+.login-wrapper h2 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+}
+
+.login-wrapper input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: white;
+  box-sizing: border-box;
+}
+
+/* Cinema Screen Graphic */
+.screen-wrapper {
+  margin: 40px 0;
+  perspective: 400px;
+}
+
+.screen {
+  height: 10px;
+  width: 100%;
+  background: #60a5fa;
+  box-shadow: 0 3px 20px rgba(96, 165, 250, 0.7);
+  transform: rotateX(-45deg);
+  border-radius: 5px;
+}
+
+.screen-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+/* Seat Grid Layout */
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr); /* 8 seats per row */
+  gap: 12px;
+  justify-content: center;
+  margin: 30px auto;
+  max-width: 500px;
+}
+
+/* Statistics & Legend */
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30px;
+  background: #0f172a;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* Button Styling */
+.btn-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+button {
+  cursor: pointer;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.primary-btn {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.secondary-btn {
+  background-color: #475569;
+  color: white;
+}
+
+.secondary-btn:hover {
+  background-color: #334155;
+}
+
+button:disabled {
+  background-color: #1e293b;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none !important;
+}

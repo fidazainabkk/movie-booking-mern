@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const Seat = require('./models/seatModel');
+const User = require('./models/User'); 
 
 const app = express();
 app.use(cors());
@@ -70,6 +71,46 @@ app.post('/api/seats/hold', async (req, res) => {
     }
 });
 
+
+// new
+// Register Route
+// Register Route
+// app.post('/api/register', async (req, res) => {
+//   const { email, password } = req.body;
+//   try {
+//     const existingUser = await User.findOne({ email });
+//     if (existingUser) return res.status(400).json({ message: "User already exists" });
+
+//     const newUser = new User({ email, password });
+//     await newUser.save();
+//     res.status(201).json({ message: "Account created! You can now log in." });
+//   } catch (err) {
+//     res.status(500).json({ message: "Server error" });
+//   }
+// });
+
+app.post('/api/register', async (req, res) => {
+  const { name, email, place, password } = req.body; // Added name and place
+  try {
+    const existingUser = await User.findOne({ email });
+    if (existingUser) return res.status(400).json({ message: "Email already registered" });
+
+    const newUser = new User({ 
+      name, 
+      email, 
+      place, 
+      password 
+    });
+    
+    await newUser.save();
+    res.status(201).json({ message: "User created successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Server error during registration" });
+  }
+});
+
+
+
 // NEW POST: Confirm Booking (This makes the Red color appear)
 app.post('/api/seats/confirm', async (req, res) => {
     const { seatIds, showId } = req.body;
@@ -86,6 +127,18 @@ app.post('/api/seats/confirm', async (req, res) => {
     } catch (err) {
         res.status(500).json({ message: "Confirm failed" });
     }
+});
+
+
+// login
+app.post('/api/login', async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email, password });
+  if (user) {
+    res.status(200).json({ message: "Login successful", userId: user._id });
+  } else {
+    res.status(401).json({ message: "Invalid credentials" });
+  }
 });
 
 const PORT = process.env.PORT || 5000;
